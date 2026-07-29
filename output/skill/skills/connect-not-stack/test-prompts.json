@@ -1,0 +1,82 @@
+{
+  "skill_name": "connect-not-stack",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我记了上千条笔记，但每次需要写东西时还是不知道从哪里开始。感觉它们都是孤立的碎片。",
+      "expected_output": "应激活 connect-not-stack，指出问题在于'堆叠而非连接'，引导用户建立笔记间的关联而非继续收集",
+      "expected_behavior": "应激活 connect-not-stack，识别出典型的'stacking without connecting'模式，建议停止单纯积累，转向建立联系",
+      "files": [],
+      "expectations": [
+        "输出体现了对'堆叠 vs 连接'核心问题的理解",
+        "没有建议继续收集更多笔记或优化分类体系"
+      ],
+      "notes": "正面场景：用户有大量孤立笔记，这是 stacking 的典型症状"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "为什么我读了这么多书、记了这么多笔记，但感觉脑子里还是一团乱麻？知识好像没有真正'连起来'",
+      "expected_output": "应激活 connect-not-stack，解释知识需要连接才能产生理解，而非单纯积累",
+      "expected_behavior": "应激活 connect-not-stack，指出用户可能陷入了'stacking trap'，建议从连接现有笔记开始而非继续输入",
+      "files": [],
+      "expectations": [
+        "输出体现了对知识连接重要性的强调",
+        "没有推荐更多阅读或更好的笔记工具"
+      ],
+      "notes": "正面场景：用户意识到知识未'连起来'，直接指向连接问题"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "我的 Obsidian 里有几百个笔记，但每次搜索都找不到想要的。是不是应该建更多文件夹？",
+      "expected_output": "应激活 connect-not-stack，指出问题不在分类而在连接，建议建立双向链接而非层级结构",
+      "expected_behavior": "应激活 connect-not-stack，挑战'更多文件夹'的直觉解法，提出连接优于堆叠的观点",
+      "files": [],
+      "expectations": [
+        "输出体现了对'连接 vs 分类'两种组织方式的区分",
+        "没有建议继续优化文件夹结构或标签系统"
+      ],
+      "notes": "正面场景：用户想用层级/分类解决问题，但本质是缺少连接"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我总结一下《原子习惯》这本书的核心观点。",
+      "expected_output": "不应激活本 skill，因为这是纯信息提取/总结任务，不涉及笔记连接问题",
+      "expected_behavior": "不应激活本 skill，因为用户只是需要书籍摘要，没有提到自己的笔记或知识组织困境",
+      "files": [],
+      "expectations": [
+        "agent 没有调用本 skill 的特定能力"
+      ],
+      "notes": "诱饵：纯信息提取场景，与连接/堆叠无关"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我想把'第二大脑'这个概念拆解成几个小点来理解，每个点单独记一条笔记。应该怎么做？",
+      "expected_output": "不应激活本 skill，应激活 atomization-splitting-method，因为用户想要的是拆分而非连接",
+      "expected_behavior": "不应激活本 skill，应激活 atomization-splitting-method，因为用户明确表达的是'拆解成小点'的原子化需求",
+      "files": [],
+      "expectations": [
+        "agent 选择了 atomization-splitting-method 而非本 skill"
+      ],
+      "notes": "跨 skill 混淆诱饵 (硬性要求): 用户要拆分概念，这是 atomization-splitting-method 的领域，不是 connect-not-stack"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "我刚开始用笔记软件，现在只有十几条笔记。我应该现在就想着连接它们吗？还是先多记一些再处理？",
+      "expected_output": "应激活 connect-not-stack，但给出 nuanced 的回答：少量笔记时连接成本低、收益高，应该尽早开始连接习惯的培养",
+      "expected_behavior": "应激活 connect-not-stack，指出'stacking trap'往往是从'等以后再说'开始的，建议从小规模就开始练习连接",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ],
+      "notes": "边界：用户笔记量少时是否适用？答案是适用——习惯养成比数量更重要"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)，且其中第 5 条是同书兄弟 skill atomization-splitting-method 的场景 (跨 skill 混淆测试)。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

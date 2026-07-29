@@ -1,0 +1,62 @@
+{
+  "skill_name": "connection-density-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我建了五百多条笔记，也互相链接了不少，但总觉得知识还是散的，怎么判断我的笔记网络够不够'密'？",
+      "expected_output": "应激活 connection-density-model，解释连接密度概念并给出评估方法",
+      "files": [],
+      "expectations": [
+        "输出体现了对'连接密度'概念的阐释（而非单纯建议多链接）",
+        "提供了某种评估或思考框架来判断当前笔记网络的连接质量"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我想知道我的知识库是不是'健康'的——不是指有没有备份，而是说这些笔记之间是不是形成了真正的网络而不是孤岛。",
+      "expected_output": "应激活 connection-density-model，用连接密度视角分析 PKM 健康度",
+      "files": [],
+      "expectations": [
+        "输出区分了'有链接'和'形成网络'的差异",
+        "体现了密度/质量而非单纯数量的视角"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我每条笔记平均有 3-5 个链接，但感觉还是找不到东西之间的联系。是不是链接数量不是关键？",
+      "expected_output": "应激活 connection-density-model，讨论连接质量与分布而非单纯数量",
+      "files": [],
+      "expectations": [
+        "输出超越了'链接越多越好'的简单逻辑",
+        "引入了连接分布、聚类或结构层面的思考"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我记录一下今天会议的决定：下周三前完成方案初稿，负责人是小王。",
+      "expected_output": "不应激活本 skill，因为这是纯信息记录场景",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 connection-density-model 的特定能力"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我有一条很长的笔记讲了整个项目背景、流程、人员分工，太长了怎么拆分比较好？",
+      "expected_output": "不应激活本 skill，应激活 atomization-splitting-method",
+      "files": [],
+      "expectations": [
+        "agent 选择了 atomization-splitting-method 而非 connection-density-model"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "我才刚开始用 Obsidian，现在只有十几条笔记，要不要现在就考虑它们之间的连接密度？",
+      "expected_output": "应给出合理判断：连接密度模型在笔记数量极少时参考价值有限，建议先积累再优化结构",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ]
+    }
+  ]
+}

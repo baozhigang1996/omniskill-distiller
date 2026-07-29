@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniskill-distiller"
+version = "0.1.0"
+description = "多模态输入（视频/音频/PDF/Word/文本）蒸馏为可调用 AI Skills 的开源工具，复用 cangjie-skill 的 RIA-TV++ 方法论"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "cangjie-omni-distiller contributors" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+    "openai>=1.30",
+    "pyyaml>=6.0",
+    "pymupdf>=1.24",        # PDF 文本抽取
+    "python-docx>=1.1",     # Word 文本抽取
+    "faster-whisper>=1.0",  # 音视频 ASR（可选，按需安装）
+    "scrapling>=0.4",       # URL 摄取（网页 → markdown）
+    "markdownify>=0.1",     # HTML → markdown 转换
+    "curl_cffi>=0.7",       # Scrapling stealthy 抓取引擎
+    "playwright>=1.40",     # Scrapling 依赖（仅需 Python 包，无需下载浏览器）
+    "browserforge>=1.2",    # Scrapling 指纹生成
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cangjie-distill = "src.cli:main"
+
+[tool.setuptools]
+packages = ["src", "src.ingestion", "src.pipeline", "src.web"]

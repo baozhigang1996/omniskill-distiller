@@ -1,0 +1,70 @@
+{
+  "skill_name": "{{skill-slug}}",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "{{用户的典型话语 1 — 正面场景}}",
+      "expected_output": "应激活 {{skill-slug}} 并产出 {{期望的具体结果}}",
+      "expected_behavior": "应激活 {{skill-slug}}, 并 {{期望的具体动作}}",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了 {{skill 的核心能力 1}}",
+        "未偏离到 {{不相关的动作}}"
+      ],
+      "notes": "{{为什么这是正面场景}}"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "{{用户的典型话语 2}}",
+      "expected_output": "...",
+      "expected_behavior": "...",
+      "files": [],
+      "expectations": ["..."],
+      "notes": "..."
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "{{用户的典型话语 3}}",
+      "expected_output": "...",
+      "expected_behavior": "...",
+      "files": [],
+      "expectations": ["..."],
+      "notes": "..."
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "{{诱饵 1 — 看似相关但实际不该调用}}",
+      "expected_output": "不应激活本 skill, 因为 {{理由}}",
+      "expected_behavior": "不应激活本 skill, 因为 {{理由}}",
+      "files": [],
+      "expectations": ["agent 没有调用本 skill 的特定能力"],
+      "notes": "诱饵: {{这是什么类型的诱饵}}"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "{{诱饵 2 — 应触发同书另一个 skill 的场景}}",
+      "expected_output": "不应激活本 skill, 应激活 {{sibling-skill-slug}}",
+      "expected_behavior": "不应激活本 skill, 应激活 {{sibling-skill-slug}}",
+      "files": [],
+      "expectations": ["agent 选择了 {{sibling-skill-slug}} 而非本 skill"],
+      "notes": "跨 skill 混淆诱饵 (硬性要求至少 1 条): 防止同书 skill 互相抢调用"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "{{边界模糊场景}}",
+      "expected_output": "{{期望的合理判断 — 可能是调用, 可能是不调用, 但要说清为什么}}",
+      "expected_behavior": "{{期望的合理判断}}",
+      "files": [],
+      "expectations": ["判断过程清晰且自洽"],
+      "notes": "边界: {{为什么这是边界}}"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0), 且其中至少 1 条是同书兄弟 skill 的场景 (跨 skill 混淆测试)。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

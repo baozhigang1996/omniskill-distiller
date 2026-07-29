@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cangjie Omni Distiller · 多模态 → Skill 蒸馏</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .cf-item { display: block; padding: 8px 6px; border-bottom: 1px solid #eee; }
+    .cf-item input { margin-right: 8px; vertical-align: middle; }
+    .cf-type { color: #888; font-size: 12px; margin-left: 6px; }
+    .cf-flags { margin: 4px 0 4px 26px; padding-left: 10px; border-left: 3px solid #f0a; }
+    .cf-flags li { font-size: 12px; color: #b34; line-height: 1.5; }
+    .cf-risk-high { background: #fff4f4; }
+    .cf-risk-medium { background: #fffaf0; }
+    .cf-risk-clean { background: #f4fff6; }
+    .badge-risk { font-size: 11px; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
+    .badge-risk.HIGH { background: #ffe0e0; color: #c00; }
+    .badge-risk.MEDIUM { background: #fff0d8; color: #a60; }
+    .badge-risk.LOW { background: #eef; color: #66a; }
+    .badge-risk.CLEAN { background: #dfe; color: #2a2; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🐳 Cangjie Omni Distiller</div>
+    <div class="sub">视频 / 文字 / PDF / Word / 音频 → 可调用 AI Skills（基于 cangjie RIA-TV++）</div>
+  </header>
+
+  <main>
+    <section class="card" id="upload-card">
+      <h2>① 上传内容</h2>
+      <form id="upload-form">
+        <label class="field">
+          <span>① 文件（视频 / 音频 / PDF / Word / 文本 / 字幕）</span>
+          <input type="file" id="file" name="file"
+                 accept=".mp4,.mov,.mkv,.avi,.webm,.mp3,.wav,.m4a,.flac,.ogg,.pdf,.docx,.txt,.md,.srt,.vtt,.json,.csv" />
+        </label>
+        <label class="field">
+          <span>② 或粘贴链接（文章 / 博客 / 文档页，自动抓取为 markdown）</span>
+          <input type="url" id="url" name="url" placeholder="https://example.com/some-article" />
+        </label>
+        <p class="hint">支持「文件」或「链接」二选一：粘贴链接后无需选择文件；两者都填则优先用链接。</p>
+        <div class="row">
+          <label class="field">
+            <span>标题</span>
+            <input type="text" id="title" name="title" placeholder="如：穷查理宝典 / 某B站长视频" />
+          </label>
+          <label class="field">
+            <span>作者 / UP主</span>
+            <input type="text" id="author" name="author" placeholder="作者 / 讲者" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>年份</span>
+            <input type="text" id="year" name="year" placeholder="2024" />
+          </label>
+          <label class="field">
+            <span>内容类型</span>
+            <select id="content_type" name="content_type">
+              <option value="">自动</option>
+              <option value="书籍">书籍</option>
+              <option value="视频转写">视频转写</option>
+              <option value="播客">播客</option>
+              <option value="课程">课程</option>
+              <option value="访谈">访谈</option>
+              <option value="长文">长文</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>ASR 语言</span>
+            <select id="lang" name="lang">
+              <option value="auto">自动</option>
+              <option value="zh">中文</option>
+              <option value="en">英文</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>模型后端</span>
+            <select id="backend" name="backend">
+              <option value="">加载中…</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Base URL</span>
+            <input type="text" id="base_url" placeholder="http://localhost:11434/v1" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>模型名</span>
+            <input type="text" id="model" placeholder="llama3" />
+          </label>
+          <label class="field">
+            <span>API Key</span>
+            <input type="text" id="api_key" placeholder="本地可留空" />
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="auto_confirm" checked />
+          <span>自动确认（取消勾选 → 阶段0 骨架 / 阶段1.5 入选 / 装包前安全 三处弹出人工确认框）</span>
+        </label>
+        <button type="submit" id="submit-btn">开始蒸馏</button>
+      </form>
+      <p class="hint">提示：视频/音频会先用 ffmpeg 抽内嵌字幕，否则抽取音频做 Whisper 转写；PDF/Word 直接抽取正文；纯文本/字幕直接读取。蒸馏过程调用 OpenAI 兼容 API。</p>
+    </section>
+
+    <section class="card hidden" id="progress-card">
+      <h2>② 蒸馏进度</h2>
+      <div class="stage-badge" id="stage-badge">等待中…</div>
+      <div class="progress"><div class="bar" id="progress-bar"></div></div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="card hidden" id="result-card">
+      <h2>③ 产物 Skill 包</h2>
+      <div id="result-summary" class="summary"></div>
+      <div class="result-layout">
+        <div class="tree" id="tree"></div>
+        <div class="viewer" id="viewer">
+          <div class="placeholder">← 选择左侧文件查看内容</div>
+        </div>
+      </div>
+      <a class="download-btn" id="download-btn" href="#">⬇ 下载 Skill 包 (.zip)</a>
+    </section>
+  <!-- 人工确认弹窗（阶段0 骨架 / 阶段1.5 入选 / 装包前安全确认 复用） -->
+  <div class="modal-mask hidden" id="confirm-mask">
+    <div class="modal">
+      <h3 id="confirm-title">确认</h3>
+      <p class="modal-sub" id="confirm-sub"></p>
+      <div class="modal-list" id="confirm-list"></div>
+      <div class="modal-actions">
+        <button id="confirm-close" type="button" class="btn-ghost" title="关闭（自动按全选继续）">✕ 关闭</button>
+        <button id="confirm-all" type="button" class="btn-ghost">全选</button>
+        <button id="confirm-none" type="button" class="btn-ghost">全不选</button>
+        <button id="confirm-submit" type="button" class="btn-primary">确认并继续</button>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

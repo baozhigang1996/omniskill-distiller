@@ -1,0 +1,97 @@
+{
+  "skill_name": "note-transformation-funnel",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我记了三年笔记，几千条了，但每次要写东西还是不知道从哪里找，感觉这些笔记好像没什么用。这是为什么？",
+      "expected_output": "应激活 note-transformation-funnel，诊断用户笔记停留在'原材料/收集层'未转化，解释漏斗模型各阶段及所需动作",
+      "expected_behavior": "应激活 note-transformation-funnel，指出问题在于笔记未经历从'原材料→原子化→连接→复用'的转化过程",
+      "files": [],
+      "expectations": [
+        "输出体现了漏斗模型的阶段性诊断能力",
+        "解释了为什么'记了很多却用不上'",
+        "给出了下一步转化的方向"
+      ],
+      "notes": "正面场景：典型的'笔记囤积但无法调用'问题，正是本 skill 的核心触发点"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "我有一堆剪藏的文章和会议记录，想知道它们现在处于什么阶段？还需要做什么才能变成真正的知识资产？",
+      "expected_output": "应激活 note-transformation-funnel，判断当前处于'原材料层'，给出向原子化/连接层转化的具体步骤",
+      "expected_behavior": "应激活 note-transformation-funnel，定位笔记所处漏斗层级并输出转化路径",
+      "files": [],
+      "expectations": [
+        "明确识别出'剪藏/记录'属于原材料阶段",
+        "提供从当前层到下一层的转化动作",
+        "未偏离到其他技能（如单纯的链接建议）"
+      ],
+      "notes": "正面场景：用户主动询问笔记所处阶段，直接命中 skill 描述中的第一类触发条件"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "How do I turn my collection of highlighted quotes into something I can actually use in my writing?",
+      "expected_output": "应激活 note-transformation-funnel，解释高亮只是收集层行为，需要原子化提取+连接才能复用",
+      "expected_behavior": "应激活 note-transformation-funnel，将'highlighted quotes'定位为原材料，给出转化路径",
+      "files": [],
+      "expectations": [
+        "识别出英文场景下同样的核心问题",
+        "输出体现了漏斗模型的跨语言适用性",
+        "给出了从收集到复用的具体步骤"
+      ],
+      "notes": "正面场景：英文表达但本质相同——'如何把笔记变成知识'"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我记录一下今天会议的关键决策：产品上线推迟到下周三，需要市场部配合做预热。",
+      "expected_output": "不应激活本 skill，因为这是纯信息记录场景，用户没有询问笔记转化或诊断问题",
+      "expected_behavior": "不应激活本 skill，因为这是纯信息记录场景",
+      "files": [],
+      "expectations": [
+        "agent 没有调用本 skill 的漏斗诊断能力"
+      ],
+      "notes": "诱饵：纯信息记录场景（skill 明确排除）——用户只是要记东西，没问转化问题"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我这篇论文需要引用《How We Learn》第47页关于'间隔重复'的论述，请帮我找到原文并给出标准引用格式。",
+      "expected_output": "不应激活本 skill，因为这是学术场景需要精确引用原文（skill 明确排除），应走文献检索/引用工具",
+      "expected_behavior": "不应激活本 skill，因为这是学术场景需要精确引用原文",
+      "files": [],
+      "expectations": [
+        "agent 识别出这是学术引用需求而非笔记转化问题"
+      ],
+      "notes": "诱饵：学术/法律场景（skill 明确排除）——需要精确引用，不是漏斗诊断"
+    },
+    {
+      "id": 6,
+      "type": "should_not_trigger",
+      "prompt": "我这条笔记太长了，包含了好几个不同的观点。帮我把它拆分成更小的、独立的原子笔记吧。",
+      "expected_output": "不应激活本 skill，应激活 atomization-splitting-method ——用户已经知道要转化，需要的是具体的拆分方法而非漏斗诊断",
+      "expected_behavior": "不应激活本 skill，应激活 atomization-splitting-method",
+      "files": [],
+      "expectations": [
+        "agent 选择了 atomization-splitting-method 而非 note-transformation-funnel"
+      ],
+      "notes": "跨 skill 混淆诱饵（硬性要求）：用户已明确要'拆分原子化'，这是 atomization-splitting-method 的专属场景；note-transformation-funnel 是诊断'处于什么阶段/为什么用不上'，而非执行具体转化动作"
+    },
+    {
+      "id": 7,
+      "type": "edge_case",
+      "prompt": "我记了个待办：下周要读《Principles》。这个笔记需要转化吗？",
+      "expected_output": "合理判断为'不需要调用本 skill'——这是简单的行动提醒，不是知识资产；或者如果调用需说明这是'原材料层但无需深度转化'",
+      "expected_behavior": "合理判断：区分'待办事项'和'知识笔记'的边界",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ],
+      "notes": "边界：待办 vs 知识笔记——待办是行动项，读完可能产生知识笔记才需要漏斗转化；本 skill 针对的是'已积累的知识素材如何转化'"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆诱饵指向 atomization-splitting-method）+ 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

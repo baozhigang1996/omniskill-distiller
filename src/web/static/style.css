@@ -1,0 +1,100 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --border: #e3e6ea;
+  --text: #1f2329;
+  --muted: #6b7280;
+  --accent: #1677ff;
+  --accent-soft: #e8f1ff;
+  --ok: #2ea44f;
+  --err: #d1242f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+.topbar {
+  padding: 16px 24px; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 20px; font-weight: 700; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+main { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-bottom: 20px;
+}
+.card h2 { margin: 0 0 14px; font-size: 17px; }
+.hidden { display: none; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.field input, .field select {
+  padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text);
+}
+.row { display: flex; gap: 12px; margin-top: 12px; }
+.row .field { flex: 1; }
+button#submit-btn {
+  margin-top: 16px; width: 100%; padding: 11px; border: none; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+button#submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
+.stage-badge {
+  display: inline-block; padding: 5px 12px; background: var(--accent-soft); color: var(--accent);
+  border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+}
+.progress { height: 8px; background: #eceef1; border-radius: 6px; overflow: hidden; }
+.bar { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
+.log {
+  margin-top: 14px; max-height: 280px; overflow-y: auto; background: #0f172a; color: #d6e0f0;
+  border-radius: 8px; padding: 12px; font-family: "SFMono-Regular", Consolas, monospace; font-size: 12.5px;
+}
+.log-line { padding: 2px 0; white-space: pre-wrap; word-break: break-all; }
+.log-line .ts { color: #6b8cae; margin-right: 8px; }
+.log-line.err { color: #ff8a8a; }
+.summary { font-size: 14px; margin-bottom: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 8px; }
+.summary code { background: #e8f1ff; padding: 1px 5px; border-radius: 4px; }
+.result-layout { display: flex; gap: 14px; min-height: 320px; }
+.tree { width: 240px; flex: 0 0 240px; border: 1px solid var(--border); border-radius: 8px; padding: 8px; overflow-y: auto; max-height: 420px; }
+.tree-item { padding: 5px 6px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.tree-item:hover { background: var(--accent-soft); }
+.viewer { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; max-height: 420px; background: #fbfcfe; }
+.viewer .placeholder { color: var(--muted); font-size: 13px; }
+.file-head { font-weight: 600; margin-bottom: 8px; }
+.file-body { white-space: pre-wrap; word-break: break-word; font-size: 13px; font-family: "SFMono-Regular", Consolas, monospace; margin: 0; }
+.download-btn {
+  display: inline-block; margin-top: 14px; padding: 10px 16px; background: var(--ok); color: #fff;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;
+}
+/* 模型后端 + 复选行 */
+.checkbox { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.checkbox input { width: auto; }
+/* 确认弹窗 */
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(15,23,42,.45);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+/* 关键修复：hidden 类必须能盖过 .modal-mask 的 display:flex（两者同优先级，后写者胜，
+   故用更高优先级的 .modal-mask.hidden 才能隐藏弹窗） */
+.modal-mask.hidden { display: none; }
+.modal {
+  background: #fff; border-radius: 12px; padding: 22px; width: 520px; max-width: 92vw;
+  max-height: 84vh; overflow: auto; box-shadow: 0 12px 40px rgba(0,0,0,.25);
+}
+.modal h3 { margin: 0 0 6px; font-size: 17px; }
+.modal-sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.modal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.cf-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 14px; cursor: pointer;
+}
+.cf-item input { width: auto; }
+.cf-type { color: var(--muted); font-size: 12px; margin-left: auto; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.btn-ghost {
+  padding: 8px 14px; border: 1px solid var(--border); background: #fff; border-radius: 8px;
+  cursor: pointer; font-size: 13px; color: var(--text);
+}
+.btn-primary {
+  padding: 8px 16px; border: none; background: var(--accent); color: #fff; border-radius: 8px;
+  cursor: pointer; font-weight: 600; font-size: 14px;
+}

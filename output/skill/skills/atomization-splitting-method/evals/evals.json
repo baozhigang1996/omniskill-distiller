@@ -1,0 +1,65 @@
+{
+  "skill_name": "atomization-splitting-method",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想学机器学习，但感觉内容太多太杂了，不知道从哪里开始下手",
+      "expected_output": "应激活 atomization-splitting-method，将'学习机器学习'这个大目标拆解为原子化的子主题/模块（如：数学基础、监督学习、无监督学习、深度学习等），并给出每个模块的进一步拆分建议",
+      "files": [],
+      "expectations": [
+        "输出体现了'从大到小、层层拆解'的原子化思维",
+        "给出了至少 2 层以上的拆分结构（主题→子主题→更细粒度）",
+        "未直接给出学习资源列表而跳过拆解过程"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我要写一本关于时间管理的书，帮我规划一下章节结构",
+      "expected_output": "应激活 atomization-splitting-method，将'时间管理'这个大主题拆解为原子化的子章节（如：时间感知、优先级排序、专注力管理、工具系统等），并展示层级关系",
+      "files": [],
+      "expectations": [
+        "输出体现了将大主题拆分为独立但相关的子模块的能力",
+        "展示了层级结构或树状拆分逻辑",
+        "未直接跳到写大纲而忽略原子化思维"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "这个产品需求太复杂了，涉及用户端、管理后台、数据分析三个部分，我该怎么入手？",
+      "expected_output": "应激活 atomization-splitting-method，将'产品需求'拆解为原子化的功能模块（如：用户注册登录、核心业务流程、数据埋点等），并给出每个模块的进一步拆分建议",
+      "files": [],
+      "expectations": [
+        "输出体现了将复杂系统拆分为独立功能单元的能力",
+        "给出了可并行处理的原子任务列表",
+        "未直接给出开发方案而跳过拆解过程"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我查一下 Python 的 list.append() 方法怎么用",
+      "expected_output": "不应激活本 skill，因为这是一个简单的信息查询任务，不需要任何拆解或分解",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 atomization-splitting-method 的特定能力"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我记了很多笔记但不知道怎么用，它们好像都躺在文件夹里吃灰",
+      "expected_output": "不应激活本 skill，应激活 note-transformation-funnel，因为用户的问题是'笔记转化/使用'而非'内容拆解'",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非 atomization-splitting-method"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "帮我拆分一下今晚的晚餐菜单：前菜、主菜、甜点",
+      "expected_output": "不应激活本 skill（或谨慎调用），因为这是日常琐事，虽然字面上是'拆分'，但原子化方法的价值在于处理真正复杂的认知/任务结构，而非简单的分类列举",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽：说明为什么这是日常琐事而非需要原子化方法的场景"
+      ]
+    }
+  ]
+}

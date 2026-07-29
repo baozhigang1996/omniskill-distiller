@@ -1,0 +1,82 @@
+{
+  "skill_name": "new-note-linking-framework",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我刚读完一篇文章，想把里面的核心观点和我已有的笔记关联起来，有什么系统的方法吗？",
+      "expected_output": "应激活 new-note-linking-framework 并提供一套将新笔记与现有知识网络连接的框架/步骤",
+      "expected_behavior": "应激活 new-note-linking-framework, 并引导用户按照某种框架（如：先定位相关主题、再建立双向链接、最后标注连接类型）来关联新内容",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "包含具体的操作步骤或思考路径"
+      ],
+      "notes": "正面场景：用户明确表达要将新内容与现有笔记关联的需求"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "我记了很多零散的笔记，但感觉它们之间没有联系。有什么方法可以帮我建立笔记之间的连接？",
+      "expected_output": "应激活 new-note-linking-framework 并提供建立笔记间连接的框架或方法论",
+      "expected_behavior": "应激活 new-note-linking-framework, 并给出一个可操作的 linking 框架（如按主题聚类、寻找概念重叠、创建索引笔记等）",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "未偏离到单纯的整理或归档建议"
+      ],
+      "notes": "正面场景：用户意识到笔记孤立，需要建立连接的系统方法"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "每次记新笔记时我都不知道该把它和哪些旧笔记连起来。有没有一个流程可以帮我决定？",
+      "expected_output": "应激活 new-note-linking-framework 并提供一个决策流程来指导用户如何为新笔记选择连接点",
+      "expected_behavior": "应激活 new-note-linking-framework, 并给出一个决策框架（如：先问自己这个笔记属于哪个主题、再搜索关键词匹配、最后判断是引用还是扩展关系）",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "包含可重复使用的决策步骤"
+      ],
+      "notes": "正面场景：用户需要在新笔记创建时决定如何连接旧笔记的决策支持"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我总结一下这篇文章的主要内容。",
+      "expected_output": "不应激活本 skill，因为这是纯信息提取/总结任务，不涉及笔记连接框架",
+      "expected_behavior": "不应激活本 skill，因为用户只需要内容摘要，没有表达任何关于建立笔记间连接的意图或需求",
+      "files": [],
+      "expectations": [
+        "agent 没有调用本 skill 的特定能力"
+      ],
+      "notes": "诱饵：纯信息处理场景，与 linking framework 无关"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我记了很多笔记但不知道它们有什么用。这些笔记应该处于什么阶段？还需要做什么转化才能变成真正的知识？",
+      "expected_output": "不应激活本 skill，应激活 note-transformation-funnel",
+      "expected_behavior": "不应激活本 skill，应激活 note-transformation-funnel，因为用户问的是笔记的'阶段/转化路径'而非'如何建立连接'",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非本 skill"
+      ],
+      "notes": "跨 skill 混淆诱饵（硬性要求）：用户问的是笔记的阶段和转化，这是 note-transformation-funnel 的核心触发场景。两个技能都涉及'如何处理笔记'，但焦点不同——一个是连接框架，一个是转化漏斗。"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "我想把我的笔记整理得更有序一些。",
+      "expected_output": "可能不激活本 skill，因为'整理有序'更偏向归档/分类而非建立概念连接；但如果用户后续追问如何关联，则可以激活",
+      "expected_behavior": "判断：倾向于不激活。理由：'整理有序'通常指向文件夹结构、标签体系或时间排序等组织方式，而 new-note-linking-framework 的核心是建立笔记间的语义/概念连接（双向链接、知识图谱式关联）。两者虽有交集但焦点不同。",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ],
+      "notes": "边界：'整理有序'vs'建立连接'的语义模糊地带。前者偏向组织/归档，后者偏向知识网络构建。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0），且其中第 5 条是同书兄弟 skill note-transformation-funnel 的场景（跨 skill 混淆测试）。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

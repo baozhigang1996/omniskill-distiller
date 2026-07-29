@@ -1,0 +1,62 @@
+{
+  "skill_name": "new-note-linking-framework",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚读完一篇文章，想把里面的核心观点和我已有的笔记关联起来，有什么系统的方法吗？",
+      "expected_output": "应激活 new-note-linking-framework 并提供一套将新笔记与现有知识网络连接的框架/步骤",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "包含具体的操作步骤或思考路径"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我记了很多零散的笔记，但感觉它们之间没有联系。有什么方法可以帮我建立笔记之间的连接？",
+      "expected_output": "应激活 new-note-linking-framework 并提供建立笔记间连接的框架或方法论",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "未偏离到单纯的整理或归档建议"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "每次记新笔记时我都不知道该把它和哪些旧笔记连起来。有没有一个流程可以帮我决定？",
+      "expected_output": "应激活 new-note-linking-framework 并提供一个决策流程来指导用户如何为新笔记选择连接点",
+      "files": [],
+      "expectations": [
+        "输出/动作体现了提供系统性 linking 框架的能力",
+        "包含可重复使用的决策步骤"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我总结一下这篇文章的主要内容。",
+      "expected_output": "不应激活本 skill，因为这是纯信息提取/总结任务，不涉及笔记连接框架",
+      "files": [],
+      "expectations": [
+        "agent 没有调用本 skill 的特定能力"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我记了很多笔记但不知道它们有什么用。这些笔记应该处于什么阶段？还需要做什么转化才能变成真正的知识？",
+      "expected_output": "不应激活本 skill，应激活 note-transformation-funnel",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非本 skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "我想把我的笔记整理得更有序一些。",
+      "expected_output": "可能不激活本 skill，因为'整理有序'更偏向归档/分类而非建立概念连接；但如果用户后续追问如何关联，则可以激活",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ]
+    }
+  ]
+}

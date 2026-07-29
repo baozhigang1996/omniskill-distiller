@@ -1,0 +1,82 @@
+{
+  "skill_name": "connection-density-model",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我建了五百多条笔记，也互相链接了不少，但总觉得知识还是散的，怎么判断我的笔记网络够不够'密'？",
+      "expected_output": "应激活 connection-density-model，解释连接密度概念并给出评估方法",
+      "expected_behavior": "应激活 connection-density-model，引入连接密度作为衡量 PKM 健康度的指标，帮助用户理解当前状态",
+      "files": [],
+      "expectations": [
+        "输出体现了对'连接密度'概念的阐释（而非单纯建议多链接）",
+        "提供了某种评估或思考框架来判断当前笔记网络的连接质量"
+      ],
+      "notes": "正面场景：用户有数量基础但感觉知识分散，正是连接密度模型的应用场景"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "我想知道我的知识库是不是'健康'的——不是指有没有备份，而是说这些笔记之间是不是形成了真正的网络而不是孤岛。",
+      "expected_output": "应激活 connection-density-model，用连接密度视角分析 PKM 健康度",
+      "expected_behavior": "应激活 connection-density-model，将'健康度'问题转化为连接密度的讨论",
+      "files": [],
+      "expectations": [
+        "输出区分了'有链接'和'形成网络'的差异",
+        "体现了密度/质量而非单纯数量的视角"
+      ],
+      "notes": "正面场景：用户关心 PKM 健康度，这正是连接密度模型的核心价值主张"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "我每条笔记平均有 3-5 个链接，但感觉还是找不到东西之间的联系。是不是链接数量不是关键？",
+      "expected_output": "应激活 connection-density-model，讨论连接质量与分布而非单纯数量",
+      "expected_behavior": "应激活 connection-density-model，指出连接密度不仅关乎数量还关乎分布和结构",
+      "files": [],
+      "expectations": [
+        "输出超越了'链接越多越好'的简单逻辑",
+        "引入了连接分布、聚类或结构层面的思考"
+      ],
+      "notes": "正面场景：用户已有量化意识但困惑于效果，需要密度模型提供更深层解释"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我记录一下今天会议的决定：下周三前完成方案初稿，负责人是小王。",
+      "expected_output": "不应激活本 skill，因为这是纯信息记录场景",
+      "expected_behavior": "不应激活本 skill，因为用户只需要记录事实而非分析笔记网络结构",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 connection-density-model 的特定能力"
+      ],
+      "notes": "诱饵：纯信息记录场景，与连接密度完全无关"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我有一条很长的笔记讲了整个项目背景、流程、人员分工，太长了怎么拆分比较好？",
+      "expected_output": "不应激活本 skill，应激活 atomization-splitting-method",
+      "expected_behavior": "不应激活本 skill，应激活 atomization-splitting-method 来处理单条笔记的原子化拆分问题",
+      "files": [],
+      "expectations": [
+        "agent 选择了 atomization-splitting-method 而非 connection-density-model"
+      ],
+      "notes": "跨 skill 混淆诱饵（硬性要求）：这是关于单条笔记拆分的原子化问题，不是笔记网络连接密度问题。同书兄弟 skill 场景测试。"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "我才刚开始用 Obsidian，现在只有十几条笔记，要不要现在就考虑它们之间的连接密度？",
+      "expected_output": "应给出合理判断：连接密度模型在笔记数量极少时参考价值有限，建议先积累再优化结构",
+      "expected_behavior": "应给出合理判断并解释为什么此时应用该模型可能为时过早或需要调整预期",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽"
+      ],
+      "notes": "边界：连接密度作为统计/网络概念，在样本量极小时是否仍有意义？测试 skill 是否能识别适用前提。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0），且其中 id=5 是同书兄弟 skill atomization-splitting-method 的场景（跨 skill 混淆测试）。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

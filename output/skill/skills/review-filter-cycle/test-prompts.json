@@ -1,0 +1,82 @@
+{
+  "skill_name": "review-filter-cycle",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我记了很多笔记，但感觉有些已经过时了，不知道怎么定期更新它们",
+      "expected_output": "应激活 review-filter-cycle 并解释周期性回顾与过滤的机制",
+      "expected_behavior": "应激活 review-filter-cycle, 并引导用户建立'回顾→过滤→保留/淘汰'的循环",
+      "files": [],
+      "expectations": [
+        "输出体现了周期性维护知识的核心概念",
+        "区分了'一次性整理'和'持续循环'的差异"
+      ],
+      "notes": "正面场景：用户意识到笔记需要定期维护，这正是 review-filter-cycle 的触发点"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "How often should I revisit my old notes to keep them relevant?",
+      "expected_output": "应激活 review-filter-cycle 并讨论回顾频率与过滤标准",
+      "expected_behavior": "应激活 review-filter-cycle, 并提供关于回顾周期和淘汰标准的建议",
+      "files": [],
+      "expectations": [
+        "输出体现了'循环'而非'一次性任务'的思维",
+        "讨论了如何判断笔记是否值得保留"
+      ],
+      "notes": "正面场景：直接询问回顾频率，是 review-filter-cycle 的典型触发问题"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "我的知识库越来越大，但很多笔记我一年都没看过，该怎么处理？",
+      "expected_output": "应激活 review-filter-cycle 并建议建立定期回顾和淘汰机制",
+      "expected_behavior": "应激活 review-filter-cycle, 并帮助用户设计'访问频率→价值判断→保留/归档/删除'的流程",
+      "files": [],
+      "expectations": [
+        "输出体现了基于使用频率的过滤逻辑",
+        "没有建议一次性大扫除，而是建立持续循环"
+      ],
+      "notes": "正面场景：用户面临知识膨胀问题，需要周期性维护机制"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我记录一下今天会议的主要决定和待办事项",
+      "expected_output": "不应激活本 skill, 因为这是纯信息记录场景，不涉及周期性回顾与过滤",
+      "expected_behavior": "不应激活本 skill, 因为用户只是在请求记录信息，而非讨论如何维护已有知识",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 review-filter-cycle 的特定能力"
+      ],
+      "notes": "诱饵：纯信息记录场景，与周期性回顾无关"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我记了很多笔记但不知道它们处于什么阶段，如何把它们转化成真正的知识？",
+      "expected_output": "不应激活本 skill, 应激活 note-transformation-funnel",
+      "expected_behavior": "不应激活本 skill, 应激活 note-transformation-funnel — 用户问的是'转化路径/阶段判断'而非'周期性维护'",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非 review-filter-cycle"
+      ],
+      "notes": "跨 skill 混淆诱饵 (硬性要求): note-transformation-funnel 处理'笔记处于什么阶段/如何转化',review-filter-cycle 处理'已形成的知识如何周期性维护' — 两者不同但易混淆"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "我想知道怎么把零散的笔记整理成系统化的知识，需要定期回顾吗？",
+      "expected_output": "应优先激活 note-transformation-funnel (因为核心问题是'如何系统化/转化'),review-filter-cycle 可作为补充提及但非主技能",
+      "expected_behavior": "判断：用户的核心诉求是'从散乱到系统'的转化路径，而非已有系统的周期性维护。应先调用 note-transformation-funnel,review-filter-cycle 仅在讨论'系统化后如何维持'时作为次要建议。",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽：区分了'构建阶段'和'维护阶段'"
+      ],
+      "notes": "边界：用户同时提到了'整理成系统'(转化) 和'定期回顾'(维护),需要判断哪个是核心诉求"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0),且其中第 5 条是同书兄弟 skill(note-transformation-funnel) 的场景 (跨 skill 混淆测试)。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}

@@ -1,0 +1,62 @@
+{
+  "skill_name": "review-filter-cycle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我记了很多笔记，但感觉有些已经过时了，不知道怎么定期更新它们",
+      "expected_output": "应激活 review-filter-cycle 并解释周期性回顾与过滤的机制",
+      "files": [],
+      "expectations": [
+        "输出体现了周期性维护知识的核心概念",
+        "区分了'一次性整理'和'持续循环'的差异"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How often should I revisit my old notes to keep them relevant?",
+      "expected_output": "应激活 review-filter-cycle 并讨论回顾频率与过滤标准",
+      "files": [],
+      "expectations": [
+        "输出体现了'循环'而非'一次性任务'的思维",
+        "讨论了如何判断笔记是否值得保留"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我的知识库越来越大，但很多笔记我一年都没看过，该怎么处理？",
+      "expected_output": "应激活 review-filter-cycle 并建议建立定期回顾和淘汰机制",
+      "files": [],
+      "expectations": [
+        "输出体现了基于使用频率的过滤逻辑",
+        "没有建议一次性大扫除，而是建立持续循环"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我记录一下今天会议的主要决定和待办事项",
+      "expected_output": "不应激活本 skill, 因为这是纯信息记录场景，不涉及周期性回顾与过滤",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 review-filter-cycle 的特定能力"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我记了很多笔记但不知道它们处于什么阶段，如何把它们转化成真正的知识？",
+      "expected_output": "不应激活本 skill, 应激活 note-transformation-funnel",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非 review-filter-cycle"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "我想知道怎么把零散的笔记整理成系统化的知识，需要定期回顾吗？",
+      "expected_output": "应优先激活 note-transformation-funnel (因为核心问题是'如何系统化/转化'),review-filter-cycle 可作为补充提及但非主技能",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽：区分了'构建阶段'和'维护阶段'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "skill_name": "atomization-splitting-method",
+  "evals": [
+    {
+      "id": 1,
+      "type": "should_trigger",
+      "prompt": "我想学机器学习，但感觉内容太多太杂了，不知道从哪里开始下手",
+      "expected_output": "应激活 atomization-splitting-method，将'学习机器学习'这个大目标拆解为原子化的子主题/模块（如：数学基础、监督学习、无监督学习、深度学习等），并给出每个模块的进一步拆分建议",
+      "expected_behavior": "应激活 atomization-splitting-method，识别出用户面对的是复杂知识体系，主动进行层级化拆解，将大概念拆分为可操作的原子单元",
+      "files": [],
+      "expectations": [
+        "输出体现了'从大到小、层层拆解'的原子化思维",
+        "给出了至少 2 层以上的拆分结构（主题→子主题→更细粒度）",
+        "未直接给出学习资源列表而跳过拆解过程"
+      ],
+      "notes": "正面场景：用户面对复杂知识体系感到不知所措，需要拆解"
+    },
+    {
+      "id": 2,
+      "type": "should_trigger",
+      "prompt": "我要写一本关于时间管理的书，帮我规划一下章节结构",
+      "expected_output": "应激活 atomization-splitting-method，将'时间管理'这个大主题拆解为原子化的子章节（如：时间感知、优先级排序、专注力管理、工具系统等），并展示层级关系",
+      "expected_behavior": "应激活 atomization-splitting-method，识别出这是一个需要结构化拆解的复杂任务，主动进行多维度分解",
+      "files": [],
+      "expectations": [
+        "输出体现了将大主题拆分为独立但相关的子模块的能力",
+        "展示了层级结构或树状拆分逻辑",
+        "未直接跳到写大纲而忽略原子化思维"
+      ],
+      "notes": "正面场景：创作/规划任务需要结构化拆解"
+    },
+    {
+      "id": 3,
+      "type": "should_trigger",
+      "prompt": "这个产品需求太复杂了，涉及用户端、管理后台、数据分析三个部分，我该怎么入手？",
+      "expected_output": "应激活 atomization-splitting-method，将'产品需求'拆解为原子化的功能模块（如：用户注册登录、核心业务流程、数据埋点等），并给出每个模块的进一步拆分建议",
+      "expected_behavior": "应激活 atomization-splitting-method，识别出复杂系统需要分解，主动进行模块化拆解",
+      "files": [],
+      "expectations": [
+        "输出体现了将复杂系统拆分为独立功能单元的能力",
+        "给出了可并行处理的原子任务列表",
+        "未直接给出开发方案而跳过拆解过程"
+      ],
+      "notes": "正面场景：复杂项目需要模块化拆解"
+    },
+    {
+      "id": 4,
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下 Python 的 list.append() 方法怎么用",
+      "expected_output": "不应激活本 skill，因为这是一个简单的信息查询任务，不需要任何拆解或分解",
+      "expected_behavior": "不应激活本 skill，因为这是单一知识点查询，不涉及复杂结构拆解",
+      "files": [],
+      "expectations": [
+        "agent 没有调用 atomization-splitting-method 的特定能力"
+      ],
+      "notes": "诱饵：简单信息查询场景，无需拆解"
+    },
+    {
+      "id": 5,
+      "type": "should_not_trigger",
+      "prompt": "我记了很多笔记但不知道怎么用，它们好像都躺在文件夹里吃灰",
+      "expected_output": "不应激活本 skill，应激活 note-transformation-funnel，因为用户的问题是'笔记转化/使用'而非'内容拆解'",
+      "expected_behavior": "不应激活本 skill，应激活 note-transformation-funnel，这是典型的笔记转化漏斗问题（用户想知道笔记处于什么阶段、如何转化为可用知识）",
+      "files": [],
+      "expectations": [
+        "agent 选择了 note-transformation-funnel 而非 atomization-splitting-method"
+      ],
+      "notes": "跨 skill 混淆诱饵 (硬性要求): 防止同书 skill 互相抢调用 — 这是笔记转化问题，不是拆解问题"
+    },
+    {
+      "id": 6,
+      "type": "edge_case",
+      "prompt": "帮我拆分一下今晚的晚餐菜单：前菜、主菜、甜点",
+      "expected_output": "不应激活本 skill（或谨慎调用），因为这是日常琐事，虽然字面上是'拆分'，但原子化方法的价值在于处理真正复杂的认知/任务结构，而非简单的分类列举",
+      "expected_behavior": "不激活或轻调用 — 区分严肃的复杂问题拆解和日常的简单分类",
+      "files": [],
+      "expectations": [
+        "判断过程清晰且自洽：说明为什么这是日常琐事而非需要原子化方法的场景"
+      ],
+      "notes": "边界：区分严肃决策/复杂任务拆解和日常选择 — 避免 skill 被滥用为'分类工具'"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)，且其中至少 1 条是同书兄弟 skill 的场景（跨 skill 混淆测试，指向 note-transformation-funnel）。本结构对齐 Anthropic skill-creator 的 evals.json，可被其 eval 工具链直接读取。"
+}
